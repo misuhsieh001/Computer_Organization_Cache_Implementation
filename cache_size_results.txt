@@ -1,0 +1,246 @@
+Cache Size Analysis Results
+Generated: Wed Dec  3 06:06:59 PM CST 2025
+=====================================================================
+
+=====================================================================
+Cache Size: 1 sets (2-way) = 2 total cache lines
+Configuration: TAG_W=28, INDEX_W=0, BOFF_W=2
+=====================================================================
+
+--- Test Results ---
+log/output_1.txt:The test result is .....FAIL :(
+log/output_2.txt:The test result is .....FAIL :(
+log/output_3.txt:The test result is .....FAIL :(
+log/output_4.txt:The test result is .....FAIL :(
+
+I4 Execution Cycles: FAILED or TIMEOUT
+
+--- Synthesis Results ---
+============================================================
+CPU Synthesis Log Analysis
+============================================================
+=== Module Areas ===
+CPU: 5612.866
+====================
+Total area: 5612.866
+
+=== Latch Statistics (PROC_DLATCH pass) ===
+No latch inferred count : 20
+Latch inferred count    : 0
+
+
+============================================================
+Cache Synthesis Log Analysis
+============================================================
+=== Module Areas ===
+Cache: 7277.494
+====================
+Total area: 7277.494
+
+=== Latch Statistics (PROC_DLATCH pass) ===
+No latch inferred count : 28
+Latch inferred count    : 0
+
+
+Summary for Cache Size 1:
+  - Total Cache Lines: 2
+  - I4 Cycles: FAILED
+  - Cache Area: 7277.494 mm²
+  - Latches Inferred: 0
+
+=====================================================================
+Cache Size: 2 sets (2-way) = 4 total cache lines
+Configuration: TAG_W=27, INDEX_W=1, BOFF_W=2
+=====================================================================
+
+--- Test Results ---
+log/output_1.txt:The test result is .....FAIL :(
+log/output_2.txt:The test result is .....FAIL :(
+log/output_3.txt:The test result is .....FAIL :(
+log/output_4.txt:The test result is .....FAIL :(
+
+I4 Execution Cycles: FAILED or TIMEOUT
+
+--- Synthesis Results ---
+============================================================
+CPU Synthesis Log Analysis
+============================================================
+=== Module Areas ===
+CPU: 5612.866
+====================
+Total area: 5612.866
+
+=== Latch Statistics (PROC_DLATCH pass) ===
+No latch inferred count : 20
+Latch inferred count    : 0
+
+
+============================================================
+Cache Synthesis Log Analysis
+============================================================
+=== Module Areas ===
+Cache: 11775.022
+====================
+Total area: 11775.022
+
+=== Latch Statistics (PROC_DLATCH pass) ===
+No latch inferred count : 28
+Latch inferred count    : 0
+
+
+Summary for Cache Size 2:
+  - Total Cache Lines: 4
+  - I4 Cycles: FAILED
+  - Cache Area: 11775.022 mm²
+  - Latches Inferred: 0
+
+=====================================================================
+Cache Size: 4 sets (2-way) = 8 total cache lines
+Configuration: TAG_W=26, INDEX_W=2, BOFF_W=2
+=====================================================================
+
+--- Test Results ---
+log/output_1.txt:The test result is .....PASS :)
+log/output_1.txt:Total execution cycle :         425
+log/output_2.txt:The test result is .....PASS :)
+log/output_2.txt:Total execution cycle :         477
+log/output_3.txt:The test result is .....PASS :)
+log/output_3.txt:Total execution cycle :         592
+log/output_4.txt:The test result is .....PASS :)
+log/output_4.txt:Total execution cycle :         682
+
+I4 Execution Cycles: 682
+
+--- Synthesis Results ---
+============================================================
+CPU Synthesis Log Analysis
+============================================================
+=== Module Areas ===
+CPU: 5612.866
+====================
+Total area: 5612.866
+
+=== Latch Statistics (PROC_DLATCH pass) ===
+No latch inferred count : 20
+Latch inferred count    : 0
+
+
+============================================================
+Cache Synthesis Log Analysis
+============================================================
+=== Module Areas ===
+Cache: 19094.544
+====================
+Total area: 19094.544
+
+=== Latch Statistics (PROC_DLATCH pass) ===
+No latch inferred count : 28
+Latch inferred count    : 0
+
+
+Summary for Cache Size 4:
+  - Total Cache Lines: 8
+  - I4 Cycles: 682
+  - Cache Area: 19094.544 mm²
+  - Latches Inferred: 0
+
+=====================================================================
+Cache Size: 8 sets (2-way) = 16 total cache lines
+Configuration: TAG_W=25, INDEX_W=3, BOFF_W=2
+=====================================================================
+
+--- Test Results ---
+log/output_1.txt:The test result is .....PASS :)
+log/output_1.txt:Total execution cycle :         425
+log/output_2.txt:The test result is .....PASS :)
+log/output_2.txt:Total execution cycle :         477
+log/output_3.txt:The test result is .....PASS :)
+log/output_3.txt:Total execution cycle :         592
+log/output_4.txt:The test result is .....PASS :)
+log/output_4.txt:Total execution cycle :         682
+
+I4 Execution Cycles: 682
+
+--- Synthesis Results ---
+============================================================
+CPU Synthesis Log Analysis
+============================================================
+=== Module Areas ===
+CPU: 5612.866
+====================
+Total area: 5612.866
+
+=== Latch Statistics (PROC_DLATCH pass) ===
+No latch inferred count : 20
+Latch inferred count    : 0
+
+
+============================================================
+Cache Synthesis Log Analysis
+============================================================
+=== Module Areas ===
+Cache: 26509.028
+====================
+Total area: 26509.028
+
+=== Latch Statistics (PROC_DLATCH pass) ===
+No latch inferred count : 28
+Latch inferred count    : 0
+
+
+Summary for Cache Size 8:
+  - Total Cache Lines: 16
+  - I4 Cycles: 682
+  - Cache Area: 26509.028 mm²
+  - Latches Inferred: 0
+
+=====================================================================
+Cache Size: 16 sets (2-way) = 32 total cache lines
+Configuration: TAG_W=24, INDEX_W=4, BOFF_W=2
+=====================================================================
+
+--- Test Results ---
+log/output_1.txt:The test result is .....PASS :)
+log/output_1.txt:Total execution cycle :         425
+log/output_2.txt:The test result is .....PASS :)
+log/output_2.txt:Total execution cycle :         477
+log/output_3.txt:The test result is .....PASS :)
+log/output_3.txt:Total execution cycle :         592
+log/output_4.txt:The test result is .....PASS :)
+log/output_4.txt:Total execution cycle :         682
+
+I4 Execution Cycles: 682
+
+--- Synthesis Results ---
+============================================================
+CPU Synthesis Log Analysis
+============================================================
+=== Module Areas ===
+CPU: 5612.866
+====================
+Total area: 5612.866
+
+=== Latch Statistics (PROC_DLATCH pass) ===
+No latch inferred count : 20
+Latch inferred count    : 0
+
+
+============================================================
+Cache Synthesis Log Analysis
+============================================================
+=== Module Areas ===
+Cache: 41034.224
+====================
+Total area: 41034.224
+
+=== Latch Statistics (PROC_DLATCH pass) ===
+No latch inferred count : 28
+Latch inferred count    : 0
+
+
+Summary for Cache Size 16:
+  - Total Cache Lines: 32
+  - I4 Cycles: 682
+  - Cache Area: 41034.224 mm²
+  - Latches Inferred: 0
+

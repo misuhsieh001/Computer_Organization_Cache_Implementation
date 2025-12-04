@@ -1,0 +1,25 @@
+============================================================
+CPU Synthesis Log Analysis
+============================================================
+=== Module Areas ===
+CPU: 5612.866
+====================
+Total area: 5612.866
+
+=== Latch Statistics (PROC_DLATCH pass) ===
+No latch inferred count : 20
+Latch inferred count    : 0
+
+
+============================================================
+Cache Synthesis Log Analysis
+============================================================
+=== Module Areas ===
+Cache: 19094.544
+====================
+Total area: 19094.544
+
+=== Latch Statistics (PROC_DLATCH pass) ===
+No latch inferred count : 28
+Latch inferred count    : 0
+

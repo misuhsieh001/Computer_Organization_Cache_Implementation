@@ -1,0 +1,119 @@
+time="2025-12-03T16:33:10+08:00" level=warning msg="/home/misuhsieh/Documents/Graduate_Courses/03-Computer Organization/Lab3/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+Attaching to peco
+peco  | 1: [31mFailed[0m
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36miverilog -g2012 -DDOCKER -DI1 -o cpu /root/project/code/src/*.v /root/project/code/supplied/*.v /root/project/code/tb/*.v[0m: 
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36mvvp ./cpu  | grep -v "Not enough words" | tee simulation_output.txt[0m: 
+peco  | [35mstdout:[0m
+peco  | VCD info: dumpfile Final.vcd opened for output.
+peco  | ------------------------------------------------------------
+peco  | 
+peco  | START!!! I1 Simulation Start .....
+peco  | 
+peco  | ------------------------------------------------------------
+peco  | 
+peco  | WARNING: /root/project/code/tb/tb.v:223: Excess hex digits (1 of '17328cc00') while reading 32-bit words.
+peco  | ============================================================
+peco  | 
+peco  | Simulation time is longer than expected.
+peco  | The test result is .....FAIL :(
+peco  | 
+peco  | ============================================================
+peco  | 
+peco  | 
+peco  | 
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36mcp simulation_output.txt /root/project/log/output_1.txt[0m: 
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36mgrep -q "PASS" simulation_output.txt && ! grep -q "FAIL" simulation_output.txt[0m: 
+peco  | ===========================================================================================================================
+peco  | 
+peco  | 2: [31mFailed[0m
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36miverilog -g2012 -DDOCKER -DI2 -o cpu /root/project/code/src/*.v /root/project/code/supplied/*.v /root/project/code/tb/*.v[0m: 
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36mvvp ./cpu  | grep -v "Not enough words" | tee simulation_output.txt[0m: 
+peco  | [35mstdout:[0m
+peco  | VCD info: dumpfile Final.vcd opened for output.
+peco  | ------------------------------------------------------------
+peco  | 
+peco  | START!!! I2 Simulation Start .....
+peco  | 
+peco  | ------------------------------------------------------------
+peco  | 
+peco  | ============================================================
+peco  | 
+peco  | Simulation time is longer than expected.
+peco  | The test result is .....FAIL :(
+peco  | 
+peco  | ============================================================
+peco  | 
+peco  | 
+peco  | 
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36mcp simulation_output.txt /root/project/log/output_2.txt[0m: 
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36mgrep -q "PASS" simulation_output.txt && ! grep -q "FAIL" simulation_output.txt[0m: 
+peco  | ===========================================================================================================================
+peco  | 
+peco  | 3: [31mFailed[0m
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36miverilog -g2012 -DDOCKER -DI3 -o cpu /root/project/code/src/*.v /root/project/code/supplied/*.v /root/project/code/tb/*.v[0m: 
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36mvvp ./cpu  | grep -v "Not enough words" | tee simulation_output.txt[0m: 
+peco  | [35mstdout:[0m
+peco  | VCD info: dumpfile Final.vcd opened for output.
+peco  | ------------------------------------------------------------
+peco  | 
+peco  | START!!! I3 Simulation Start .....
+peco  | 
+peco  | ------------------------------------------------------------
+peco  | 
+peco  | ============================================================
+peco  | 
+peco  | Simulation time is longer than expected.
+peco  | The test result is .....FAIL :(
+peco  | 
+peco  | ============================================================
+peco  | 
+peco  | 
+peco  | 
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36mcp simulation_output.txt /root/project/log/output_3.txt[0m: 
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36mgrep -q "PASS" simulation_output.txt && ! grep -q "FAIL" simulation_output.txt[0m: 
+peco  | ===========================================================================================================================
+peco  | 
+peco  | 4: [31mFailed[0m
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36miverilog -g2012 -DDOCKER -DI4 -o cpu /root/project/code/src/*.v /root/project/code/supplied/*.v /root/project/code/tb/*.v[0m: 
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36mvvp ./cpu  | grep -v "Not enough words" | tee simulation_output.txt[0m: 
+peco  | [35mstdout:[0m
+peco  | VCD info: dumpfile Final.vcd opened for output.
+peco  | ------------------------------------------------------------
+peco  | 
+peco  | START!!! I4 Simulation Start .....
+peco  | 
+peco  | ------------------------------------------------------------
+peco  | 
+peco  | ============================================================
+peco  | 
+peco  | Simulation time is longer than expected.
+peco  | The test result is .....FAIL :(
+peco  | 
+peco  | ============================================================
+peco  | 
+peco  | 
+peco  | 
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36mcp simulation_output.txt /root/project/log/output_4.txt[0m: 
+peco  | ---------------------------------------------------------------------------------------------------------------------------
+peco  | [36mgrep -q "PASS" simulation_output.txt && ! grep -q "FAIL" simulation_output.txt[0m: 
+peco  | ===========================================================================================================================
+peco  | 
+peco  | 
+peco  | Ran 4 test cases, 4 failed
+peco  | 
+[Kpeco exited with code 1

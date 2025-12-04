@@ -1,0 +1,1068 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2019  Clifford Wolf <clifford@clifford.at>           |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.9 (git sha1 1979e0b)
+
+
+-- Running command ` read_liberty -lib /root/project/nangate/NanGate45/lib/NangateOpenCellLibrary_typical.lib; read_verilog /root/project/code/src/cache.v; hierarchy -top Cache; proc; opt_clean; fsm; opt_clean; techmap; opt_clean; flatten Cache; dfflibmap -liberty /root/project/nangate/NanGate45/lib/NangateOpenCellLibrary_typical.lib; abc -liberty /root/project/nangate/NanGate45/lib/NangateOpenCellLibrary_typical.lib; stat -liberty /root/project/nangate/NanGate45/lib/NangateOpenCellLibrary_typical.lib; ' --
+
+1. Executing Liberty frontend.
+Imported 135 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: /root/project/code/src/cache.v
+Parsing Verilog input from `/root/project/code/src/cache.v' to AST representation.
+Generating RTLIL representation for module `\Cache'.
+Warning: Replacing memory \data with list of registers. See /root/project/code/src/cache.v:148
+Warning: Replacing memory \tag with list of registers. See /root/project/code/src/cache.v:147
+Warning: Replacing memory \dirty with list of registers. See /root/project/code/src/cache.v:146
+Warning: Replacing memory \valid with list of registers. See /root/project/code/src/cache.v:145
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \Cache
+
+3.2. Analyzing design hierarchy..
+Top module:  \Cache
+Removed 0 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$/root/project/code/src/cache.v:1$423 in module Cache.
+Marked 1 switch rules as full_case in process $proc$/root/project/code/src/cache.v:1$423 in module Cache.
+Removed 1 dead cases from process $proc$/root/project/code/src/cache.v:1$420 in module Cache.
+Marked 1 switch rules as full_case in process $proc$/root/project/code/src/cache.v:1$420 in module Cache.
+Removed 1 dead cases from process $proc$/root/project/code/src/cache.v:111$415 in module Cache.
+Marked 1 switch rules as full_case in process $proc$/root/project/code/src/cache.v:111$415 in module Cache.
+Removed 1 dead cases from process $proc$/root/project/code/src/cache.v:110$410 in module Cache.
+Marked 1 switch rules as full_case in process $proc$/root/project/code/src/cache.v:110$410 in module Cache.
+Removed 1 dead cases from process $proc$/root/project/code/src/cache.v:109$405 in module Cache.
+Marked 1 switch rules as full_case in process $proc$/root/project/code/src/cache.v:109$405 in module Cache.
+Removed 1 dead cases from process $proc$/root/project/code/src/cache.v:108$400 in module Cache.
+Marked 1 switch rules as full_case in process $proc$/root/project/code/src/cache.v:108$400 in module Cache.
+Removed 10 dead cases from process $proc$/root/project/code/src/cache.v:140$80 in module Cache.
+Marked 43 switch rules as full_case in process $proc$/root/project/code/src/cache.v:140$80 in module Cache.
+Removed a total of 16 dead cases.
+
+4.3. Executing PROC_INIT pass (extract init attributes).
+
+4.4. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \i_rst_n in `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+
+4.5. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\Cache.$proc$/root/project/code/src/cache.v:1$423'.
+     1/2: $1$mem2reg_rd$\tag$/root/project/code/src/cache.v:89$14_DATA[24:0]$425
+     2/2: $0$mem2reg_rd$\tag$/root/project/code/src/cache.v:89$14_DATA[24:0]$424
+Creating decoders for process `\Cache.$proc$/root/project/code/src/cache.v:1$420'.
+     1/2: $1$mem2reg_rd$\valid$/root/project/code/src/cache.v:89$13_DATA[0:0]$422
+     2/2: $0$mem2reg_rd$\valid$/root/project/code/src/cache.v:89$13_DATA[0:0]$421
+Creating decoders for process `\Cache.$proc$/root/project/code/src/cache.v:111$415'.
+     1/4: $1$mem2reg_rd$\data$/root/project/code/src/cache.v:111$41_DATA[127:0]$419
+     2/4: $0$mem2bits$\data$/root/project/code/src/cache.v:111$4[127:0]$416
+     3/4: $0$mem2reg_rd$\data$/root/project/code/src/cache.v:111$41_DATA[127:0]$418
+     4/4: $0$mem2reg_rd$\data$/root/project/code/src/cache.v:111$41_ADDR[2:0]$417
+Creating decoders for process `\Cache.$proc$/root/project/code/src/cache.v:110$410'.
+     1/4: $1$mem2reg_rd$\data$/root/project/code/src/cache.v:110$40_DATA[127:0]$414
+     2/4: $0$mem2bits$\data$/root/project/code/src/cache.v:110$3[127:0]$411
+     3/4: $0$mem2reg_rd$\data$/root/project/code/src/cache.v:110$40_DATA[127:0]$413
+     4/4: $0$mem2reg_rd$\data$/root/project/code/src/cache.v:110$40_ADDR[2:0]$412
+Creating decoders for process `\Cache.$proc$/root/project/code/src/cache.v:109$405'.
+     1/4: $1$mem2reg_rd$\data$/root/project/code/src/cache.v:109$39_DATA[127:0]$409
+     2/4: $0$mem2bits$\data$/root/project/code/src/cache.v:109$2[127:0]$406
+     3/4: $0$mem2reg_rd$\data$/root/project/code/src/cache.v:109$39_DATA[127:0]$408
+     4/4: $0$mem2reg_rd$\data$/root/project/code/src/cache.v:109$39_ADDR[2:0]$407
+Creating decoders for process `\Cache.$proc$/root/project/code/src/cache.v:108$400'.
+     1/4: $1$mem2reg_rd$\data$/root/project/code/src/cache.v:108$38_DATA[127:0]$404
+     2/4: $0$mem2bits$\data$/root/project/code/src/cache.v:108$1[127:0]$401
+     3/4: $0$mem2reg_rd$\data$/root/project/code/src/cache.v:108$38_DATA[127:0]$403
+     4/4: $0$mem2reg_rd$\data$/root/project/code/src/cache.v:108$38_ADDR[2:0]$402
+Creating decoders for process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+     1/376: $4$mem2reg_wr$\dirty$/root/project/code/src/cache.v:350$37_ADDR[2:0]$397
+     2/376: $4$mem2reg_wr$\dirty$/root/project/code/src/cache.v:350$37_DATA[0:0]$398
+     3/376: $3$mem2reg_wr$\dirty$/root/project/code/src/cache.v:350$37_DATA[0:0]$395
+     4/376: $3$mem2reg_wr$\dirty$/root/project/code/src/cache.v:350$37_ADDR[2:0]$394
+     5/376: $5$mem2reg_rd$\data$/root/project/code/src/cache.v:328$36_DATA[127:0]$391
+     6/376: $5$mem2reg_rd$\tag$/root/project/code/src/cache.v:327$35_DATA[24:0]$390
+     7/376: $4$mem2reg_rd$\data$/root/project/code/src/cache.v:328$36_DATA[127:0]$389
+     8/376: $4$mem2reg_rd$\data$/root/project/code/src/cache.v:328$36_ADDR[2:0]$388
+     9/376: $4$mem2reg_rd$\tag$/root/project/code/src/cache.v:327$35_DATA[24:0]$387
+    10/376: $4$mem2reg_rd$\tag$/root/project/code/src/cache.v:327$35_ADDR[2:0]$386
+    11/376: $4$mem2reg_rd$\dirty$/root/project/code/src/cache.v:323$34_DATA[0:0]$384
+    12/376: $4$mem2reg_rd$\valid$/root/project/code/src/cache.v:323$33_DATA[0:0]$383
+    13/376: $3$mem2reg_rd$\data$/root/project/code/src/cache.v:328$36_DATA[127:0]$382
+    14/376: $3$mem2reg_rd$\data$/root/project/code/src/cache.v:328$36_ADDR[2:0]$381
+    15/376: $3$mem2reg_rd$\tag$/root/project/code/src/cache.v:327$35_DATA[24:0]$380
+    16/376: $3$mem2reg_rd$\tag$/root/project/code/src/cache.v:327$35_ADDR[2:0]$379
+    17/376: $3$mem2reg_rd$\dirty$/root/project/code/src/cache.v:323$34_DATA[0:0]$378
+    18/376: $3$mem2reg_rd$\dirty$/root/project/code/src/cache.v:323$34_ADDR[2:0]$377
+    19/376: $3$mem2reg_rd$\valid$/root/project/code/src/cache.v:323$33_DATA[0:0]$376
+    20/376: $3$mem2reg_rd$\valid$/root/project/code/src/cache.v:323$33_ADDR[2:0]$375
+    21/376: $0\data[7][127:0] [127:96]
+    22/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_DATA[127:0]$367
+    23/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_DATA[127:0]$373
+    24/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_ADDR[2:0]$372
+    25/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_DATA[127:0]$371
+    26/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_ADDR[2:0]$370
+    27/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_DATA[127:0]$369
+    28/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_ADDR[2:0]$368
+    29/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_DATA[127:0]$361
+    30/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_ADDR[2:0]$360
+    31/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_DATA[127:0]$359
+    32/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_ADDR[2:0]$358
+    33/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_DATA[127:0]$357
+    34/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_ADDR[2:0]$356
+    35/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_DATA[127:0]$355
+    36/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_ADDR[2:0]$354
+    37/376: $5$mem2reg_wr$\dirty$/root/project/code/src/cache.v:294$26_ADDR[2:0]$352
+    38/376: $5$mem2reg_wr$\dirty$/root/project/code/src/cache.v:294$26_DATA[0:0]$353
+    39/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:304$32_DATA[127:0]$365
+    40/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:304$32_ADDR[2:0]$364
+    41/376: $5$mem2reg_wr$\dirty$/root/project/code/src/cache.v:303$31_DATA[0:0]$363
+    42/376: $5$mem2reg_wr$\dirty$/root/project/code/src/cache.v:303$31_ADDR[2:0]$362
+    43/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:304$32_DATA[127:0]$351
+    44/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:304$32_ADDR[2:0]$350
+    45/376: $4$mem2reg_wr$\dirty$/root/project/code/src/cache.v:303$31_DATA[0:0]$349
+    46/376: $4$mem2reg_wr$\dirty$/root/project/code/src/cache.v:303$31_ADDR[2:0]$348
+    47/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_DATA[127:0]$347
+    48/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_ADDR[2:0]$346
+    49/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_DATA[127:0]$345
+    50/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_ADDR[2:0]$344
+    51/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_DATA[127:0]$343
+    52/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_ADDR[2:0]$342
+    53/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_DATA[127:0]$341
+    54/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_ADDR[2:0]$340
+    55/376: $4$mem2reg_wr$\dirty$/root/project/code/src/cache.v:294$26_DATA[0:0]$339
+    56/376: $4$mem2reg_wr$\dirty$/root/project/code/src/cache.v:294$26_ADDR[2:0]$338
+    57/376: $4$mem2reg_wr$\tag$/root/project/code/src/cache.v:291$25_ADDR[2:0]$336
+    58/376: $4$mem2reg_wr$\tag$/root/project/code/src/cache.v:291$25_DATA[24:0]$337
+    59/376: $4$mem2reg_wr$\valid$/root/project/code/src/cache.v:290$24_ADDR[2:0]$334
+    60/376: $4$mem2reg_wr$\valid$/root/project/code/src/cache.v:290$24_DATA[0:0]$335
+    61/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:304$32_DATA[127:0]$332
+    62/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:304$32_ADDR[2:0]$331
+    63/376: $3$mem2reg_wr$\dirty$/root/project/code/src/cache.v:303$31_DATA[0:0]$330
+    64/376: $3$mem2reg_wr$\dirty$/root/project/code/src/cache.v:303$31_ADDR[2:0]$329
+    65/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_DATA[127:0]$328
+    66/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_ADDR[2:0]$327
+    67/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_DATA[127:0]$326
+    68/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_ADDR[2:0]$325
+    69/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_DATA[127:0]$324
+    70/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_ADDR[2:0]$323
+    71/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_DATA[127:0]$322
+    72/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_ADDR[2:0]$321
+    73/376: $3$mem2reg_wr$\dirty$/root/project/code/src/cache.v:294$26_DATA[0:0]$320
+    74/376: $3$mem2reg_wr$\dirty$/root/project/code/src/cache.v:294$26_ADDR[2:0]$319
+    75/376: $3$mem2reg_wr$\tag$/root/project/code/src/cache.v:291$25_DATA[24:0]$318
+    76/376: $3$mem2reg_wr$\tag$/root/project/code/src/cache.v:291$25_ADDR[2:0]$317
+    77/376: $3$mem2reg_wr$\valid$/root/project/code/src/cache.v:290$24_DATA[0:0]$316
+    78/376: $3$mem2reg_wr$\valid$/root/project/code/src/cache.v:290$24_ADDR[2:0]$315
+    79/376: $8$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_DATA[127:0]$308
+    80/376: $8$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_DATA[24:0]$307
+    81/376: $7$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_DATA[127:0]$306
+    82/376: $7$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_ADDR[2:0]$305
+    83/376: $7$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_DATA[24:0]$304
+    84/376: $7$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_ADDR[2:0]$303
+    85/376: $7$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_DATA[0:0]$301
+    86/376: $7$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_DATA[0:0]$300
+    87/376: $6$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_DATA[127:0]$299
+    88/376: $6$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_ADDR[2:0]$298
+    89/376: $6$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_DATA[24:0]$297
+    90/376: $6$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_ADDR[2:0]$296
+    91/376: $6$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_DATA[0:0]$295
+    92/376: $6$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_ADDR[2:0]$294
+    93/376: $6$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_DATA[0:0]$293
+    94/376: $6$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_ADDR[2:0]$292
+    95/376: $0\data[6][127:0] [95:64]
+    96/376: $0\data[6][127:0] [63:32]
+    97/376: $0\data[5][127:0] [63:32]
+    98/376: $0\data[4][127:0] [63:32]
+    99/376: $0\data[3][127:0] [63:32]
+   100/376: $0\data[2][127:0] [63:32]
+   101/376: $0\data[1][127:0] [63:32]
+   102/376: $0\data[0][127:0] [63:32]
+   103/376: $0\data[7][127:0] [31:0]
+   104/376: $0\data[6][127:0] [31:0]
+   105/376: $0\data[5][127:0] [31:0]
+   106/376: $0\data[4][127:0] [31:0]
+   107/376: $0\data[3][127:0] [31:0]
+   108/376: $0\data[2][127:0] [31:0]
+   109/376: $0\data[1][127:0] [31:0]
+   110/376: $0\data[0][127:0] [31:0]
+   111/376: $0\data[6][127:0] [127:96]
+   112/376: $0\data[5][127:0] [127:96]
+   113/376: $0\data[4][127:0] [127:96]
+   114/376: $0\data[3][127:0] [127:96]
+   115/376: $0\data[2][127:0] [127:96]
+   116/376: $0\data[1][127:0] [127:96]
+   117/376: $0\data[0][127:0] [127:96]
+   118/376: $0\data[7][127:0] [95:64]
+   119/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_ADDR[2:0]$366
+   120/376: $7$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_DATA[127:0]$285
+   121/376: $7$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_DATA[127:0]$291
+   122/376: $7$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_ADDR[2:0]$290
+   123/376: $7$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_DATA[127:0]$289
+   124/376: $7$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_ADDR[2:0]$288
+   125/376: $7$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_DATA[127:0]$287
+   126/376: $7$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_ADDR[2:0]$286
+   127/376: $6$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_ADDR[2:0]$282
+   128/376: $6$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_DATA[0:0]$283
+   129/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_DATA[127:0]$281
+   130/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_ADDR[2:0]$280
+   131/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_DATA[127:0]$279
+   132/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_ADDR[2:0]$278
+   133/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_DATA[127:0]$277
+   134/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_ADDR[2:0]$276
+   135/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_DATA[127:0]$275
+   136/376: $6$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_ADDR[2:0]$274
+   137/376: $5$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_DATA[0:0]$265
+   138/376: $5$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_ADDR[2:0]$264
+   139/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_DATA[127:0]$263
+   140/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_ADDR[2:0]$262
+   141/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_DATA[127:0]$261
+   142/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_ADDR[2:0]$260
+   143/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_DATA[127:0]$259
+   144/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_ADDR[2:0]$258
+   145/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_DATA[127:0]$257
+   146/376: $5$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_ADDR[2:0]$256
+   147/376: $5$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_DATA[127:0]$273
+   148/376: $5$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_ADDR[2:0]$272
+   149/376: $5$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_DATA[24:0]$271
+   150/376: $5$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_ADDR[2:0]$270
+   151/376: $5$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_DATA[0:0]$269
+   152/376: $5$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_ADDR[2:0]$268
+   153/376: $5$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_DATA[0:0]$267
+   154/376: $5$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_ADDR[2:0]$266
+   155/376: $4$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_DATA[127:0]$255
+   156/376: $4$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_ADDR[2:0]$254
+   157/376: $4$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_DATA[24:0]$253
+   158/376: $4$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_ADDR[2:0]$252
+   159/376: $4$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_DATA[0:0]$251
+   160/376: $4$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_ADDR[2:0]$250
+   161/376: $4$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_DATA[0:0]$249
+   162/376: $4$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_ADDR[2:0]$248
+   163/376: $4$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_DATA[0:0]$247
+   164/376: $4$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_ADDR[2:0]$246
+   165/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_DATA[127:0]$245
+   166/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_ADDR[2:0]$244
+   167/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_DATA[127:0]$243
+   168/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_ADDR[2:0]$242
+   169/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_DATA[127:0]$241
+   170/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_ADDR[2:0]$240
+   171/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_DATA[127:0]$239
+   172/376: $4$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_ADDR[2:0]$238
+   173/376: $3$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_DATA[127:0]$237
+   174/376: $3$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_ADDR[2:0]$236
+   175/376: $3$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_DATA[24:0]$235
+   176/376: $3$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_ADDR[2:0]$234
+   177/376: $3$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_DATA[0:0]$233
+   178/376: $3$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_ADDR[2:0]$232
+   179/376: $3$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_DATA[0:0]$231
+   180/376: $3$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_ADDR[2:0]$230
+   181/376: $3$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_DATA[0:0]$229
+   182/376: $3$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_ADDR[2:0]$228
+   183/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_DATA[127:0]$227
+   184/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_ADDR[2:0]$226
+   185/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_DATA[127:0]$225
+   186/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_ADDR[2:0]$224
+   187/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_DATA[127:0]$223
+   188/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_ADDR[2:0]$222
+   189/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_DATA[127:0]$221
+   190/376: $3$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_ADDR[2:0]$220
+   191/376: $2$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_DATA[127:0]$191
+   192/376: $2$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_ADDR[2:0]$190
+   193/376: $2$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_DATA[24:0]$189
+   194/376: $2$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_ADDR[2:0]$188
+   195/376: $2$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_DATA[0:0]$187
+   196/376: $2$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_ADDR[2:0]$186
+   197/376: $2$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_DATA[0:0]$185
+   198/376: $2$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_ADDR[2:0]$184
+   199/376: $2$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_DATA[0:0]$183
+   200/376: $2$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_ADDR[2:0]$182
+   201/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_DATA[127:0]$181
+   202/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_ADDR[2:0]$180
+   203/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_DATA[127:0]$179
+   204/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_ADDR[2:0]$178
+   205/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_DATA[127:0]$177
+   206/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_ADDR[2:0]$176
+   207/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_DATA[127:0]$175
+   208/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_ADDR[2:0]$174
+   209/376: $2$mem2reg_wr$\dirty$/root/project/code/src/cache.v:350$37_DATA[0:0]$219
+   210/376: $2$mem2reg_wr$\dirty$/root/project/code/src/cache.v:350$37_ADDR[2:0]$218
+   211/376: $2$mem2reg_rd$\data$/root/project/code/src/cache.v:328$36_DATA[127:0]$217
+   212/376: $2$mem2reg_rd$\data$/root/project/code/src/cache.v:328$36_ADDR[2:0]$216
+   213/376: $2$mem2reg_rd$\tag$/root/project/code/src/cache.v:327$35_DATA[24:0]$215
+   214/376: $2$mem2reg_rd$\tag$/root/project/code/src/cache.v:327$35_ADDR[2:0]$214
+   215/376: $2$mem2reg_rd$\dirty$/root/project/code/src/cache.v:323$34_DATA[0:0]$213
+   216/376: $2$mem2reg_rd$\dirty$/root/project/code/src/cache.v:323$34_ADDR[2:0]$212
+   217/376: $2$mem2reg_rd$\valid$/root/project/code/src/cache.v:323$33_DATA[0:0]$211
+   218/376: $2$mem2reg_rd$\valid$/root/project/code/src/cache.v:323$33_ADDR[2:0]$210
+   219/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:304$32_DATA[127:0]$209
+   220/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:304$32_ADDR[2:0]$208
+   221/376: $2$mem2reg_wr$\dirty$/root/project/code/src/cache.v:303$31_DATA[0:0]$207
+   222/376: $2$mem2reg_wr$\dirty$/root/project/code/src/cache.v:303$31_ADDR[2:0]$206
+   223/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_DATA[127:0]$205
+   224/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_ADDR[2:0]$204
+   225/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_DATA[127:0]$203
+   226/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_ADDR[2:0]$202
+   227/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_DATA[127:0]$201
+   228/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_ADDR[2:0]$200
+   229/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_DATA[127:0]$199
+   230/376: $2$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_ADDR[2:0]$198
+   231/376: $2$mem2reg_wr$\dirty$/root/project/code/src/cache.v:294$26_DATA[0:0]$197
+   232/376: $2$mem2reg_wr$\dirty$/root/project/code/src/cache.v:294$26_ADDR[2:0]$196
+   233/376: $2$mem2reg_wr$\tag$/root/project/code/src/cache.v:291$25_DATA[24:0]$195
+   234/376: $2$mem2reg_wr$\tag$/root/project/code/src/cache.v:291$25_ADDR[2:0]$194
+   235/376: $2$mem2reg_wr$\valid$/root/project/code/src/cache.v:290$24_DATA[0:0]$193
+   236/376: $2$mem2reg_wr$\valid$/root/project/code/src/cache.v:290$24_ADDR[2:0]$192
+   237/376: $1$mem2reg_wr$\dirty$/root/project/code/src/cache.v:350$37_DATA[0:0]$173
+   238/376: $1$mem2reg_wr$\dirty$/root/project/code/src/cache.v:350$37_ADDR[2:0]$172
+   239/376: $1$mem2reg_rd$\data$/root/project/code/src/cache.v:328$36_DATA[127:0]$171
+   240/376: $1$mem2reg_rd$\data$/root/project/code/src/cache.v:328$36_ADDR[2:0]$170
+   241/376: $1$mem2reg_rd$\tag$/root/project/code/src/cache.v:327$35_DATA[24:0]$169
+   242/376: $1$mem2reg_rd$\tag$/root/project/code/src/cache.v:327$35_ADDR[2:0]$168
+   243/376: $1$mem2reg_rd$\dirty$/root/project/code/src/cache.v:323$34_DATA[0:0]$167
+   244/376: $1$mem2reg_rd$\dirty$/root/project/code/src/cache.v:323$34_ADDR[2:0]$166
+   245/376: $1$mem2reg_rd$\valid$/root/project/code/src/cache.v:323$33_DATA[0:0]$165
+   246/376: $1$mem2reg_rd$\valid$/root/project/code/src/cache.v:323$33_ADDR[2:0]$164
+   247/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:304$32_DATA[127:0]$163
+   248/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:304$32_ADDR[2:0]$162
+   249/376: $1$mem2reg_wr$\dirty$/root/project/code/src/cache.v:303$31_DATA[0:0]$161
+   250/376: $1$mem2reg_wr$\dirty$/root/project/code/src/cache.v:303$31_ADDR[2:0]$160
+   251/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_DATA[127:0]$159
+   252/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_ADDR[2:0]$158
+   253/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_DATA[127:0]$157
+   254/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_ADDR[2:0]$156
+   255/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_DATA[127:0]$155
+   256/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_ADDR[2:0]$154
+   257/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_DATA[127:0]$153
+   258/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_ADDR[2:0]$152
+   259/376: $1$mem2reg_wr$\dirty$/root/project/code/src/cache.v:294$26_DATA[0:0]$151
+   260/376: $1$mem2reg_wr$\dirty$/root/project/code/src/cache.v:294$26_ADDR[2:0]$150
+   261/376: $1$mem2reg_wr$\tag$/root/project/code/src/cache.v:291$25_DATA[24:0]$149
+   262/376: $1$mem2reg_wr$\tag$/root/project/code/src/cache.v:291$25_ADDR[2:0]$148
+   263/376: $1$mem2reg_wr$\valid$/root/project/code/src/cache.v:290$24_DATA[0:0]$147
+   264/376: $1$mem2reg_wr$\valid$/root/project/code/src/cache.v:290$24_ADDR[2:0]$146
+   265/376: $1$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_DATA[127:0]$145
+   266/376: $1$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_ADDR[2:0]$144
+   267/376: $1$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_DATA[24:0]$143
+   268/376: $1$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_ADDR[2:0]$142
+   269/376: $1$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_DATA[0:0]$141
+   270/376: $1$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_ADDR[2:0]$140
+   271/376: $1$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_DATA[0:0]$139
+   272/376: $1$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_ADDR[2:0]$138
+   273/376: $1$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_DATA[0:0]$137
+   274/376: $1$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_ADDR[2:0]$136
+   275/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_DATA[127:0]$135
+   276/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_ADDR[2:0]$134
+   277/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_DATA[127:0]$133
+   278/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_ADDR[2:0]$132
+   279/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_DATA[127:0]$131
+   280/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_ADDR[2:0]$130
+   281/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_DATA[127:0]$129
+   282/376: $1$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_ADDR[2:0]$128
+   283/376: $1\i[31:0]
+   284/376: $0$mem2reg_wr$\dirty$/root/project/code/src/cache.v:350$37_DATA[0:0]$126
+   285/376: $0$mem2reg_wr$\dirty$/root/project/code/src/cache.v:350$37_ADDR[2:0]$125
+   286/376: $0$mem2reg_rd$\data$/root/project/code/src/cache.v:328$36_DATA[127:0]$124
+   287/376: $0$mem2reg_rd$\data$/root/project/code/src/cache.v:328$36_ADDR[2:0]$123
+   288/376: $0$mem2reg_rd$\tag$/root/project/code/src/cache.v:327$35_DATA[24:0]$122
+   289/376: $0$mem2reg_rd$\tag$/root/project/code/src/cache.v:327$35_ADDR[2:0]$121
+   290/376: $0$mem2reg_rd$\dirty$/root/project/code/src/cache.v:323$34_DATA[0:0]$120
+   291/376: $0$mem2reg_rd$\dirty$/root/project/code/src/cache.v:323$34_ADDR[2:0]$119
+   292/376: $0$mem2reg_rd$\valid$/root/project/code/src/cache.v:323$33_DATA[0:0]$118
+   293/376: $0$mem2reg_rd$\valid$/root/project/code/src/cache.v:323$33_ADDR[2:0]$117
+   294/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:304$32_DATA[127:0]$116
+   295/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:304$32_ADDR[2:0]$115
+   296/376: $0$mem2reg_wr$\dirty$/root/project/code/src/cache.v:303$31_DATA[0:0]$114
+   297/376: $0$mem2reg_wr$\dirty$/root/project/code/src/cache.v:303$31_ADDR[2:0]$113
+   298/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_DATA[127:0]$112
+   299/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_ADDR[2:0]$111
+   300/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_DATA[127:0]$110
+   301/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_ADDR[2:0]$109
+   302/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_DATA[127:0]$108
+   303/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_ADDR[2:0]$107
+   304/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_DATA[127:0]$106
+   305/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_ADDR[2:0]$105
+   306/376: $0$mem2reg_wr$\dirty$/root/project/code/src/cache.v:294$26_DATA[0:0]$104
+   307/376: $0$mem2reg_wr$\dirty$/root/project/code/src/cache.v:294$26_ADDR[2:0]$103
+   308/376: $0$mem2reg_wr$\tag$/root/project/code/src/cache.v:291$25_DATA[24:0]$102
+   309/376: $0$mem2reg_wr$\tag$/root/project/code/src/cache.v:291$25_ADDR[2:0]$101
+   310/376: $0$mem2reg_wr$\valid$/root/project/code/src/cache.v:290$24_DATA[0:0]$100
+   311/376: $0$mem2reg_wr$\valid$/root/project/code/src/cache.v:290$24_ADDR[2:0]$99
+   312/376: $0$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_DATA[127:0]$98
+   313/376: $0$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_ADDR[2:0]$97
+   314/376: $0$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_DATA[24:0]$96
+   315/376: $0$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_ADDR[2:0]$95
+   316/376: $0$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_DATA[0:0]$94
+   317/376: $0$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_ADDR[2:0]$93
+   318/376: $0$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_DATA[0:0]$92
+   319/376: $0$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_ADDR[2:0]$91
+   320/376: $0$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_DATA[0:0]$90
+   321/376: $0$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_ADDR[2:0]$89
+   322/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_DATA[127:0]$88
+   323/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_ADDR[2:0]$87
+   324/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_DATA[127:0]$86
+   325/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_ADDR[2:0]$85
+   326/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_DATA[127:0]$84
+   327/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_ADDR[2:0]$83
+   328/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_DATA[127:0]$82
+   329/376: $0$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_ADDR[2:0]$81
+   330/376: $0\i[31:0]
+   331/376: $0\data[3][127:0] [95:64]
+   332/376: $0\data[2][127:0] [95:64]
+   333/376: $0\data[1][127:0] [95:64]
+   334/376: $0\data[0][127:0] [95:64]
+   335/376: $0\data[7][127:0] [63:32]
+   336/376: $0\data[5][127:0] [95:64]
+   337/376: $0\data[4][127:0] [95:64]
+   338/376: $7$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_ADDR[2:0]$284
+   339/376: $0\tag[7][24:0]
+   340/376: $0\tag[6][24:0]
+   341/376: $0\tag[5][24:0]
+   342/376: $0\tag[4][24:0]
+   343/376: $0\tag[3][24:0]
+   344/376: $0\tag[2][24:0]
+   345/376: $0\tag[1][24:0]
+   346/376: $0\tag[0][24:0]
+   347/376: $0\dirty[7][0:0]
+   348/376: $0\dirty[6][0:0]
+   349/376: $0\dirty[5][0:0]
+   350/376: $0\dirty[4][0:0]
+   351/376: $0\dirty[3][0:0]
+   352/376: $0\dirty[2][0:0]
+   353/376: $0\dirty[1][0:0]
+   354/376: $0\dirty[0][0:0]
+   355/376: $0\valid[7][0:0]
+   356/376: $0\valid[6][0:0]
+   357/376: $0\valid[5][0:0]
+   358/376: $0\valid[4][0:0]
+   359/376: $0\valid[3][0:0]
+   360/376: $0\valid[2][0:0]
+   361/376: $0\valid[1][0:0]
+   362/376: $0\valid[0][0:0]
+   363/376: $0\mem_wdata_reg[127:0]
+   364/376: $0\mem_addr_reg[31:0]
+   365/376: $0\mem_wen_reg[0:0]
+   366/376: $0\mem_cen_reg[0:0]
+   367/376: $0\cache_finish_reg[0:0]
+   368/376: $0\proc_rdata_reg[31:0]
+   369/376: $0\result_ready[0:0]
+   370/376: $0\uncached_mode[0:0]
+   371/376: $0\mem_op_active[0:0]
+   372/376: $0\flush_cnt[3:0]
+   373/376: $0\req_wdata[31:0]
+   374/376: $0\req_addr[31:0]
+   375/376: $0\req_wen[0:0]
+   376/376: $0\state[2:0]
+
+4.6. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\Cache.$mem2reg_rd$\tag$/root/project/code/src/cache.v:89$14_DATA' from process `\Cache.$proc$/root/project/code/src/cache.v:1$423'.
+No latch inferred for signal `\Cache.$mem2reg_rd$\valid$/root/project/code/src/cache.v:89$13_DATA' from process `\Cache.$proc$/root/project/code/src/cache.v:1$420'.
+No latch inferred for signal `\Cache.$mem2bits$\data$/root/project/code/src/cache.v:111$4' from process `\Cache.$proc$/root/project/code/src/cache.v:111$415'.
+No latch inferred for signal `\Cache.$mem2reg_rd$\data$/root/project/code/src/cache.v:111$41_ADDR' from process `\Cache.$proc$/root/project/code/src/cache.v:111$415'.
+No latch inferred for signal `\Cache.$mem2reg_rd$\data$/root/project/code/src/cache.v:111$41_DATA' from process `\Cache.$proc$/root/project/code/src/cache.v:111$415'.
+No latch inferred for signal `\Cache.$mem2bits$\data$/root/project/code/src/cache.v:110$3' from process `\Cache.$proc$/root/project/code/src/cache.v:110$410'.
+No latch inferred for signal `\Cache.$mem2reg_rd$\data$/root/project/code/src/cache.v:110$40_ADDR' from process `\Cache.$proc$/root/project/code/src/cache.v:110$410'.
+No latch inferred for signal `\Cache.$mem2reg_rd$\data$/root/project/code/src/cache.v:110$40_DATA' from process `\Cache.$proc$/root/project/code/src/cache.v:110$410'.
+No latch inferred for signal `\Cache.$mem2bits$\data$/root/project/code/src/cache.v:109$2' from process `\Cache.$proc$/root/project/code/src/cache.v:109$405'.
+No latch inferred for signal `\Cache.$mem2reg_rd$\data$/root/project/code/src/cache.v:109$39_ADDR' from process `\Cache.$proc$/root/project/code/src/cache.v:109$405'.
+No latch inferred for signal `\Cache.$mem2reg_rd$\data$/root/project/code/src/cache.v:109$39_DATA' from process `\Cache.$proc$/root/project/code/src/cache.v:109$405'.
+No latch inferred for signal `\Cache.$mem2bits$\data$/root/project/code/src/cache.v:108$1' from process `\Cache.$proc$/root/project/code/src/cache.v:108$400'.
+No latch inferred for signal `\Cache.$mem2reg_rd$\data$/root/project/code/src/cache.v:108$38_ADDR' from process `\Cache.$proc$/root/project/code/src/cache.v:108$400'.
+No latch inferred for signal `\Cache.$mem2reg_rd$\data$/root/project/code/src/cache.v:108$38_DATA' from process `\Cache.$proc$/root/project/code/src/cache.v:108$400'.
+
+4.7. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\Cache.\state' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6706' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\req_wen' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6707' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\req_addr' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6708' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\req_wdata' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6709' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\flush_cnt' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6710' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\mem_op_active' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6711' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\uncached_mode' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6712' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\result_ready' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6713' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\proc_rdata_reg' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6714' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\cache_finish_reg' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6715' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\mem_cen_reg' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6716' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\mem_wen_reg' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6717' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\mem_addr_reg' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6718' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\mem_wdata_reg' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6719' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\i' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6720' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\valid[0]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6721' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\valid[1]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6722' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\valid[2]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6723' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\valid[3]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6724' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\valid[4]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6725' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\valid[5]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6726' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\valid[6]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6727' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\valid[7]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6728' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\dirty[0]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6729' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\dirty[1]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6730' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\dirty[2]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6731' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\dirty[3]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6732' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\dirty[4]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6733' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\dirty[5]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6734' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\dirty[6]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6735' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\dirty[7]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6736' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\tag[0]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6737' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\tag[1]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6738' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\tag[2]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6739' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\tag[3]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6740' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\tag[4]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6741' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\tag[5]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6742' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\tag[6]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6743' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\tag[7]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6744' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\data[0]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6745' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\data[1]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6746' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\data[2]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6747' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\data[3]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6748' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\data[4]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6749' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\data[5]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6750' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\data[6]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6751' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.\data[7]' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6752' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6753' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:187$15_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6754' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6755' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:188$16_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6756' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6757' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:189$17_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6758' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6759' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:190$18_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6760' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6761' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\dirty$/root/project/code/src/cache.v:192$19_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6762' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6763' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\valid$/root/project/code/src/cache.v:218$20_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6764' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6765' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\dirty$/root/project/code/src/cache.v:218$21_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6766' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6767' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\tag$/root/project/code/src/cache.v:222$22_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6768' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6769' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\data$/root/project/code/src/cache.v:223$23_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6770' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\valid$/root/project/code/src/cache.v:290$24_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6771' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\valid$/root/project/code/src/cache.v:290$24_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6772' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\tag$/root/project/code/src/cache.v:291$25_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6773' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\tag$/root/project/code/src/cache.v:291$25_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6774' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\dirty$/root/project/code/src/cache.v:294$26_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6775' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\dirty$/root/project/code/src/cache.v:294$26_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6776' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6777' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:296$27_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6778' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6779' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:297$28_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6780' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6781' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:298$29_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6782' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6783' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:299$30_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6784' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\dirty$/root/project/code/src/cache.v:303$31_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6785' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\dirty$/root/project/code/src/cache.v:303$31_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6786' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:304$32_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6787' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\data$/root/project/code/src/cache.v:304$32_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6788' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\valid$/root/project/code/src/cache.v:323$33_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6789' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\valid$/root/project/code/src/cache.v:323$33_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6790' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\dirty$/root/project/code/src/cache.v:323$34_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6791' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\dirty$/root/project/code/src/cache.v:323$34_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6792' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\tag$/root/project/code/src/cache.v:327$35_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6793' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\tag$/root/project/code/src/cache.v:327$35_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6794' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\data$/root/project/code/src/cache.v:328$36_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6795' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_rd$\data$/root/project/code/src/cache.v:328$36_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6796' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\dirty$/root/project/code/src/cache.v:350$37_ADDR' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6797' with positive edge clock and negative level reset.
+Creating register for signal `\Cache.$mem2reg_wr$\dirty$/root/project/code/src/cache.v:350$37_DATA' using process `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+  created $adff cell `$procdff$6798' with positive edge clock and negative level reset.
+
+4.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\Cache.$proc$/root/project/code/src/cache.v:1$423'.
+Removing empty process `Cache.$proc$/root/project/code/src/cache.v:1$423'.
+Found and cleaned up 1 empty switch in `\Cache.$proc$/root/project/code/src/cache.v:1$420'.
+Removing empty process `Cache.$proc$/root/project/code/src/cache.v:1$420'.
+Found and cleaned up 1 empty switch in `\Cache.$proc$/root/project/code/src/cache.v:111$415'.
+Removing empty process `Cache.$proc$/root/project/code/src/cache.v:111$415'.
+Found and cleaned up 1 empty switch in `\Cache.$proc$/root/project/code/src/cache.v:110$410'.
+Removing empty process `Cache.$proc$/root/project/code/src/cache.v:110$410'.
+Found and cleaned up 1 empty switch in `\Cache.$proc$/root/project/code/src/cache.v:109$405'.
+Removing empty process `Cache.$proc$/root/project/code/src/cache.v:109$405'.
+Found and cleaned up 1 empty switch in `\Cache.$proc$/root/project/code/src/cache.v:108$400'.
+Removing empty process `Cache.$proc$/root/project/code/src/cache.v:108$400'.
+Found and cleaned up 45 empty switches in `\Cache.$proc$/root/project/code/src/cache.v:140$80'.
+Removing empty process `Cache.$proc$/root/project/code/src/cache.v:140$80'.
+Cleaned up 51 empty switches.
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Cache..
+Removed 910 unused cells and 2141 unused wires.
+<suppressed ~912 debug messages>
+
+6. Executing FSM pass (extract and optimize FSM).
+
+6.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking Cache.state as FSM state register:
+    Circuit seems to be self-resetting.
+
+6.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Cache..
+
+6.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Cache..
+
+8. Executing TECHMAP pass (map to technology primitives).
+
+8.1. Executing Verilog-2005 frontend: <techmap.v>
+Parsing Verilog input from `<techmap.v>' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+8.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $eq.
+Running "alumacc" on wrapper $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Running "alumacc" on wrapper $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod\_90_pmux\WIDTH=25\S_WIDTH=8 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=1\S_WIDTH=8 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=128\S_WIDTH=8 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=32\S_WIDTH=4 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=32\S_WIDTH=2 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=1\S_WIDTH=3 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=128\S_WIDTH=2 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=32\S_WIDTH=3 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=1\S_WIDTH=6 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=1\S_WIDTH=2 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=4\S_WIDTH=3 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=3\S_WIDTH=7 for cells of type $pmux.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=4\B_WIDTH=32\Y_WIDTH=32 for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=32\B_WIDTH=32\Y_WIDTH=32 for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~6302 debug messages>
+
+9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Cache..
+Removed 6882 unused cells and 12197 unused wires.
+<suppressed ~6883 debug messages>
+
+10. Executing FLATTEN pass (flatten design).
+No more expansions possible.
+
+11. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X2' - skipping.
+  cell DFF_X1 (noninv, pins=4, area=4.52) is a direct match for cell type $_DFF_P_.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X2' - skipping.
+  cell DFFR_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN0_.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X2' - skipping.
+  cell DFFS_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN1_.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X2' - skipping.
+  cell DFFRS_X1 (noninv, pins=6, area=6.38) is a direct match for cell type $_DFFSR_PNN_.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFRS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFR_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFFS_X2' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X1' - skipping.
+Warning: Malformed liberty file - cannot find pin 'SESI+!SED' in cell 'SDFF_X2' - skipping.
+  create mapping for $_DFF_PP0_ from mapping for $_DFF_PN0_.
+  create mapping for $_DFF_PP1_ from mapping for $_DFF_PN1_.
+  create mapping for $_DFFSR_PPN_ from mapping for $_DFFSR_PNN_.
+  create mapping for $_DFFSR_PNP_ from mapping for $_DFFSR_PNN_.
+  create mapping for $_DFFSR_PPP_ from mapping for $_DFFSR_PNP_.
+  create mapping for $_DFF_N_ from mapping for $_DFF_P_.
+  create mapping for $_DFF_NN0_ from mapping for $_DFF_PN0_.
+  create mapping for $_DFF_NP0_ from mapping for $_DFF_NN0_.
+  create mapping for $_DFF_NN1_ from mapping for $_DFF_NN0_.
+  create mapping for $_DFF_NP1_ from mapping for $_DFF_NN1_.
+  create mapping for $_DFFSR_NNN_ from mapping for $_DFFSR_PNN_.
+  create mapping for $_DFFSR_NPN_ from mapping for $_DFFSR_NNN_.
+  create mapping for $_DFFSR_NNP_ from mapping for $_DFFSR_NNN_.
+  create mapping for $_DFFSR_NPP_ from mapping for $_DFFSR_NNP_.
+  final dff cell mappings:
+    DFF_X1 _DFF_N_ (.CK(~C), .D( D), .Q( Q), .QN(~Q));
+    DFF_X1 _DFF_P_ (.CK( C), .D( D), .Q( Q), .QN(~Q));
+    DFFR_X1 _DFF_NN0_ (.CK(~C), .D( D), .Q( Q), .QN(~Q), .RN( R));
+    DFFR_X1 _DFF_NN1_ (.CK(~C), .D(~D), .Q(~Q), .QN( Q), .RN( R));
+    DFFR_X1 _DFF_NP0_ (.CK(~C), .D( D), .Q( Q), .QN(~Q), .RN(~R));
+    DFFR_X1 _DFF_NP1_ (.CK(~C), .D(~D), .Q(~Q), .QN( Q), .RN(~R));
+    DFFR_X1 _DFF_PN0_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R));
+    DFFS_X1 _DFF_PN1_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .SN( R));
+    DFFR_X1 _DFF_PP0_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN(~R));
+    DFFS_X1 _DFF_PP1_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .SN(~R));
+    DFFRS_X1 _DFFSR_NNN_ (.CK(~C), .D( D), .Q( Q), .QN(~Q), .RN( R), .SN( S));
+    DFFRS_X1 _DFFSR_NNP_ (.CK(~C), .D( D), .Q( Q), .QN(~Q), .RN(~R), .SN( S));
+    DFFRS_X1 _DFFSR_NPN_ (.CK(~C), .D( D), .Q( Q), .QN(~Q), .RN( R), .SN(~S));
+    DFFRS_X1 _DFFSR_NPP_ (.CK(~C), .D( D), .Q( Q), .QN(~Q), .RN(~R), .SN(~S));
+    DFFRS_X1 _DFFSR_PNN_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R), .SN( S));
+    DFFRS_X1 _DFFSR_PNP_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN(~R), .SN( S));
+    DFFRS_X1 _DFFSR_PPN_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R), .SN(~S));
+    DFFRS_X1 _DFFSR_PPP_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN(~R), .SN(~S));
+Mapping DFF cells in module `\Cache':
+  mapped 1508 $_DFF_PN0_ cells to \DFFR_X1 cells.
+
+12. Executing ABC pass (technology mapping using ABC).
+
+12.1. Extracting gate netlist of module `\Cache' to `<abc-temp-dir>/input.blif'..
+Extracted 44097 gates and 45839 wires to a netlist network with 1739 inputs and 1541 outputs.
+
+12.1.1. Executing ABC.
+Running ABC command: berkeley-abc -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /root/project/nangate/NanGate45/lib/NangateOpenCellLibrary_typical.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.02 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "ANTENNA_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X2".
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "TAPCELL_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X32" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC0_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC1_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X16".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "TLAT_X1".
+ABC: Library "NangateOpenCellLibrary" from "/root/project/nangate/NanGate45/lib/NangateOpenCellLibrary_typical.lib" has 90 cells (35 skipped: 21 seq; 6 tri-state; 8 no func; 10 dont_use).  Time =     0.03 sec
+ABC: Memory =    8.88 MB. Time =     0.03 sec
+ABC: Warning: Detected 2 multi-output gates (for example, "FA_X1").
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+12.1.2. Re-integrating ABC results.
+ABC RESULTS:           AND2_X1 cells:       69
+ABC RESULTS:           AND3_X1 cells:      106
+ABC RESULTS:           AND4_X1 cells:       52
+ABC RESULTS:         AOI211_X1 cells:       11
+ABC RESULTS:          AOI21_X1 cells:      103
+ABC RESULTS:         AOI221_X1 cells:       84
+ABC RESULTS:         AOI222_X1 cells:      442
+ABC RESULTS:          AOI22_X1 cells:     1169
+ABC RESULTS:            INV_X1 cells:      274
+ABC RESULTS:           MUX2_X1 cells:      447
+ABC RESULTS:          NAND2_X1 cells:      871
+ABC RESULTS:          NAND3_X1 cells:      227
+ABC RESULTS:          NAND4_X1 cells:      194
+ABC RESULTS:           NOR2_X1 cells:     1129
+ABC RESULTS:           NOR3_X1 cells:       29
+ABC RESULTS:           NOR4_X1 cells:       10
+ABC RESULTS:         OAI211_X1 cells:       67
+ABC RESULTS:          OAI21_X1 cells:     1730
+ABC RESULTS:         OAI221_X1 cells:      591
+ABC RESULTS:         OAI222_X1 cells:        8
+ABC RESULTS:          OAI22_X1 cells:      129
+ABC RESULTS:          OAI33_X1 cells:        1
+ABC RESULTS:            OR2_X1 cells:       21
+ABC RESULTS:            OR3_X1 cells:        7
+ABC RESULTS:            OR4_X1 cells:        3
+ABC RESULTS:          XNOR2_X1 cells:        4
+ABC RESULTS:           XOR2_X1 cells:        2
+ABC RESULTS:        internal signals:    42559
+ABC RESULTS:           input signals:     1739
+ABC RESULTS:          output signals:     1541
+Removing temp directory.
+
+13. Printing statistics.
+
+=== Cache ===
+
+   Number of wires:              17123
+   Number of wire bits:          61467
+   Number of public wires:          73
+   Number of public wire bits:    2066
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               9288
+     AND2_X1                        69
+     AND3_X1                       106
+     AND4_X1                        52
+     AOI211_X1                      11
+     AOI21_X1                      103
+     AOI221_X1                      84
+     AOI222_X1                     442
+     AOI22_X1                     1169
+     DFFR_X1                      1508
+     INV_X1                        274
+     MUX2_X1                       447
+     NAND2_X1                      871
+     NAND3_X1                      227
+     NAND4_X1                      194
+     NOR2_X1                      1129
+     NOR3_X1                        29
+     NOR4_X1                        10
+     OAI211_X1                      67
+     OAI21_X1                     1730
+     OAI221_X1                     591
+     OAI222_X1                       8
+     OAI22_X1                      129
+     OAI33_X1                        1
+     OR2_X1                         21
+     OR3_X1                          7
+     OR4_X1                          3
+     XNOR2_X1                        4
+     XOR2_X1                         2
+
+   Chip area for module '\Cache': 17300.906000
+
+Warnings: 12 unique messages, 76 total
+End of script. Logfile hash: 49386ac557
+CPU: user 2.01s system 0.03s, MEM: 137.30 MB total, 125.70 MB resident
+Yosys 0.9 (git sha1 1979e0b)
+Time spent: 35% 5x opt_clean (0 sec), 27% 1x techmap (0 sec), ...
